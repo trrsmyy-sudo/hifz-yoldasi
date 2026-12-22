@@ -81,7 +81,7 @@ if(warn)app.insertAdjacentHTML("afterbegin",`<section>${warn}</section>`)}
 function home(){
 const m=D.s.m,st=state(m),all=["cuz","sure","donus"].reduce((a,k)=>a+state(k).has,0);
 const n={cuz:30,sure:114,donus:30}[m],full=u=>m=="donus"?done(st.set,u)==20:st.set.has(u);
-if(!pick)pick=range(n).find(u=>!full(u))||1;
+if(!pick){if(m=="sure"){const r=D.r.filter(r=>r.m=="sure"&&st.pm[r.u]).pop();pick=r?+r.u:1}else pick=range(n).find(u=>!full(u))||1}
 const b=m=="donus"?(range(20).find(k=>!st.set.has(pick+"-"+k))||1):0;
 const now=new Date().toLocaleDateString("tr-TR"),gun=D.r.filter(r=>r.t==now);
 const q=m=="sure"&&st.pm[pick],v=m=="donus"?done(st.set,pick)*5:st.set.has(pick)?100:q?100*q.s.size/q.p:0;
