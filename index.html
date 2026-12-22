@@ -75,15 +75,18 @@ app.innerHTML=`<section class="paper"><h2>${m=="sure"?"Sureler":"Cüzler"}</h2>$
 const done=(set,u)=>range(20).filter(k=>set.has(u+"-"+k)).length;
 function today(){const t=new Date,s=D.s;return s.f=="gun"||(s.f=="hafta"?s.g.includes(t.getDay()):s.a.includes(t.getDate()))}
 function render(){
-$("nav").innerHTML=D.p?[["bugun","Bugün"],["detay","Ayrıntılar"],["kayit","Kayıtlar"],["sozluk","Sözlük"]].map(([k,t])=>`<button class="${tab==k?"on":""}" data-tab="${k}">${t}</button>`).join(""):"";
-if(!D.p||tab=="profil")profile();else if(tab=="bugun")home();else if(tab=="detay")detail();else if(tab=="kayit")log();else glossary();
+$("nav").innerHTML=D.p?[["bugun","Bugün"],["kayit","Kayıtlar"],["ilerle","İlerlemem"]].map(([k,t])=>`<button class="${tab==k?"on":""}" data-tab="${k}">${t}</button>`).join(""):"";
+if(!D.p||tab=="profil")profile();else if(tab=="bugun")home();else if(tab=="detay")detail();else if(tab=="kayit")log();else progress();
 if(warn)app.insertAdjacentHTML("afterbegin",`<section>${warn}</section>`)}
 function home(){
 const m=D.s.m,st=state(m),all=["cuz","sure","donus"].reduce((a,k)=>a+state(k).has,0);
 const n={cuz:30,sure:114,donus:30}[m],full=u=>m=="donus"?done(st.set,u)==20:st.set.has(u);
 if(!pick)pick=range(n).find(u=>!full(u))||1;
 const b=m=="donus"?(range(20).find(k=>!st.set.has(pick+"-"+k))||1):0;
-app.innerHTML=sec("Selâmün aleyküm "+esc(D.p.ad),`<p>${today()?"Bugün tekrar gününüz. Bismillah.":"Bugün planınızda tekrar yok. İsterseniz yine de okuyabilirsiniz."}</p><p>Tamamlanan has: <b>${all}</b> / ${+D.p.hedef||1}<br><small>Bu hastaki ilerleme: ${st.set.size} / ${st.total} ${m=="donus"?"sayfa":m=="sure"?"sure":"cüz"}</small></p><div class="bar"><i style="width:${100*st.set.size/st.total}%"></i></div><button data-tab="detay">Ayrıntıları incele</button>`)+
+const now=new Date().toLocaleDateString("tr-TR"),gun=D.r.filter(r=>r.t==now);
+const q=m=="sure"&&st.pm[pick],v=m=="donus"?done(st.set,pick)*5:st.set.has(pick)?100:q?100*q.s.size/q.p:0;
+const durum=m=="donus"?done(st.set,pick)+" / 20 dönüş":st.set.has(pick)?"verildi":q?q.s.size+" / "+q.p+" bölüm verildi":"henüz verilmedi";
+app.innerHTML=sec("Selâmün aleyküm "+esc(D.p.ad),`<p>${today()?"Bugün tekrar gününüz. Bismillah.":"Bugün planınızda tekrar yok. İsterseniz yine de okuyabilirsiniz."}</p><p>Bugün onaylanan ders: <b>${gun.length}</b></p>${gun.length?`<ul>${gun.map(r=>`<li>${esc(unit(r.m,+r.u))}${r.p>1?`, ${+r.k}/${+r.p}. bölüm`:""}${r.m=="donus"?`, ${+r.d} dönüş`:""}</li>`).join("")}</ul>`:""}<p><b>${unit(m,pick)}</b>: ${durum}</p>${bar(v)}`)+
 sec("Dersi onayla",`<label>${m=="sure"?"Sure":"Cüz"}<select id="u">${opt(range(n).map(u=>[u,unit(m,u)]),pick)}</select></label>`+
 (m=="sure"?splitUI(st.pm):"")+
 (m=="donus"?`<label>Başlangıç dönüşü<select id="b">${opt(range(20).map(k=>[k,k+". dönüş"]),b)}</select></label><label>Kaç dönüş<input id="d" type="number" min="1" max="20" value="${Math.min(D.s.n,21-b)}"></label>`:"")+
@@ -101,8 +104,9 @@ sec("Tekrar planınız",`<label>Usul<select id="m">${opt([["cuz","Cüz usulü"],
 (s.f=="hafta"?days("g",[[1,"Pzt"],[2,"Sal"],[3,"Çar"],[4,"Per"],[5,"Cum"],[6,"Cmt"],[0,"Paz"]]):s.f=="ay"?days("a",range(31).map(x=>[x,x]))+`<small>${s.a.length} gün seçildi</small>`:"")+
 `<button class="on wide" data-act="prof">Kaydet</button>`)+
 (D.p?sec("Yedek",`<small>Telefon değiştirirken metni kopyalayın, yeni cihazda buraya yapıştırın.</small><textarea id="y" rows="3">${esc(JSON.stringify(D))}</textarea><button class="wide" data-act="load">Yedeği yükle</button>`):"")}
-function glossary(){
-app.innerHTML=sec("Hafızlık terimleri",[["Cüz","Kur’an’ın otuz bölümünden her biri; çoğu yirmi sayfadır."],["Sure","Kur’an’daki 114 bölümden her biri."],["Ham","Yeni ezberlenen, henüz oturmamış ders."],["Has","Ezberlenmiş yerlerin tekrar edilip pekiştirilmesi. Bu uygulamada bir has, seçtiğiniz usulle baştan sona bir tekrardır."],["Dönüş","Her cüzden sırayla bir sayfa alınarak yapılan tur. 1. dönüşte cüzlerin son sayfası okunur, sonra geriye doğru gidilir. 20 dönüşle tamamlanır."],["Dinletme (arz)","Dersi bir hocaya veya arkadaşa ezberden okumak."],["Müzakere","Arkadaşla karşılıklı okuyup dinlemek."],["Mukabele","Birinin okuyup diğerlerinin Mushaf’tan takip etmesi."]].map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join(""))}
+const bar=v=>`<div class="bar"><i style="width:${v}%"></i></div>`;
+function progress(){const st=state(D.s.m),all=["cuz","sure","donus"].reduce((a,k)=>a+state(k).has,0),hedef=+D.p.hedef||1,y=100*st.set.size/st.total;
+app.innerHTML=sec("Hafızlık ilerlemem",`<p>Bu has: <b>%${Math.floor(y)}</b><br><small>${st.set.size} / ${st.total} ${D.s.m=="donus"?"sayfa":D.s.m=="sure"?"sure":"cüz"}</small></p>${bar(y)}<p>Tamamlanan has: <b>${all}</b> / ${hedef}</p>${bar(Math.min(100,100*all/hedef))}<button data-tab="detay">Ayrıntıları incele</button>`)}
 function readForm(){const v=i=>$(i)&&$(i).value;
 D.draft={ad:v("ad"),yil:v("yil"),has:v("has"),ara:v("ara"),hedef:v("hedef")};
 D.s.m=v("m");D.s.f=v("f");if($("n"))D.s.n=Math.min(20,Math.max(1,+v("n")||1))}
