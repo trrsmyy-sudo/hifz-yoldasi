@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hıfz Yoldaşı</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Hıfz">
+<meta name="theme-color" content="#142f5c">
+<meta name="claude:search" content="Hafızlık tekrar takip uygulaması. Cüz, sure veya dönüş usulüyle tekrar planlanır, dersler onaylanır ve has ilerlemesi izlenir. Lacivert ve turkuaz renkli, Selçuklu yıldız desenli Türkçe bir arayüzdür.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f1f4f9;--card:#fff;--ink:#152544;--soft:#566580;--green:#1f4e8c;--gold:#0e7c86;--line:#d3dbe8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1426;--card:#141f38;--ink:#e8eef8;--soft:#9fadc7;--green:#2f6bb5;--gold:#4fc6c4;--line:#283759}}
+:root[data-theme=dark]{--bg:#0c1426;--card:#141f38;--ink:#e8eef8;--soft:#9fadc7;--green:#2f6bb5;--gold:#4fc6c4;--line:#283759}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',sans-serif}
+header{color:#fff;text-align:center;padding:18px;border-bottom:4px double #4fc6c4}
+header div{font:700 1.5rem Amiri,serif;color:#8fe0dc}h1{font:700 1.4rem Amiri,serif;margin:0}
+main,nav{max-width:560px;margin:auto;padding:12px}nav{display:flex;gap:6px}nav button{flex:1;padding:8px 2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 8px 8px;padding:16px;margin-bottom:12px}
+h2{font:700 1.3rem Amiri,serif;margin:0 0 8px;color:var(--gold)}
+label{display:block;margin:10px 0;font-weight:700}
+input,select,textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:700 .95rem 'Nunito Sans',sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--green);background:transparent;color:var(--ink);cursor:pointer}
+button.on{background:var(--green);color:#fff}.wide{width:100%;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px}
+.grid span{aspect-ratio:1;display:grid;place-items:center;font-size:.75rem;border:1px solid var(--line);border-radius:50% 8px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.days button{padding:8px 0}
+small{color:var(--soft)}li{margin-bottom:6px}
+header{position:relative;background:repeating-conic-gradient(from 22deg at 50% 50%,#142f5c 0 30deg,#183869 0 60deg) 0 0/56px 56px;border-radius:0 0 28px 28px;padding:22px 52px}
+.gear{position:absolute;right:10px;top:10px;border:0;color:#8fe0dc;font-size:1.3rem}
+section{box-shadow:0 8px 22px #142f5c1c;border-top:3px solid var(--gold)}
+nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);z-index:2}nav button{border-radius:99px}
+.ayet{text-align:center;max-width:560px;margin:12px auto 0;padding:0 16px}.ayet p{font:700 1.45rem/2 Amiri,serif;margin:0;color:var(--gold)}
+.yan{position:fixed;top:0;bottom:0;width:10px;z-index:3;pointer-events:none;background:#142f5c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath fill='none' stroke='%234fc6c4' stroke-width='1.5' d='M12 12h24v24H12zM24 7l17 17-17 17L7 24zM0 24h7M41 24h7M24 0v7M24 41v7M0 0l12 12M48 0L36 12M0 48l12-12M48 48L36 36'/%3E%3C/svg%3E") center top/48px repeat-y}
+@media(min-width:720px){.yan{width:56px;border:solid #4fc6c4;border-width:0 3px}}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--gold)}
+.paper{background:#fff;color:#152544;--line:#dde4ee;--soft:#566580}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><svg width="56" height="56" viewBox="0 0 1024 1024" aria-hidden="true"><g fill="none" stroke="#4fc6c4" stroke-width="50"><path d="M262 262h500v500H262zM512 158l354 354-354 354-354-354z"/></g><g fill="#fff"><rect x="372" y="340" width="62" height="344" rx="10"/><rect x="590" y="340" width="62" height="344" rx="10"/><rect x="434" y="484" width="156" height="52" rx="10"/><rect x="342" y="330" width="122" height="36" rx="10"/><rect x="560" y="330" width="122" height="36" rx="10"/><rect x="342" y="658" width="122" height="36" rx="10"/><rect x="560" y="658" width="122" height="36" rx="10"/><path d="M512 468l42 42-42 42-42-42z"/></g></svg><div lang="ar" dir="rtl">وَرَتِّلِ الْقُرْآنَ تَرْت۪يلاً</div><h1>Hıfz Yoldaşı</h1><button class="gear" data-tab="profil" aria-label="Profil ve ayarlar">⚙</button></header>
+<div class="ayet"><p lang="ar" dir="rtl">وَلَقَدْ يَسَّرْنَا الْقُرْاٰنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ</p><small>“Andolsun, Kur’an’ı düşünüp öğüt almak için kolaylaştırdık. Düşünüp öğüt alan yok mu?” (Kamer, 17)</small></div>
+<div class="yan" style="right:0"></div><div class="yan" style="left:0"></div>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const SURE="Fâtiha,Bakara,Âl-i İmrân,Nisâ,Mâide,En’âm,A’râf,Enfâl,Tevbe,Yûnus,Hûd,Yûsuf,Ra’d,İbrâhîm,Hicr,Nahl,İsrâ,Kehf,Meryem,Tâhâ,Enbiyâ,Hac,Mü’minûn,Nûr,Furkân,Şuarâ,Neml,Kasas,Ankebût,Rûm,Lokmân,Secde,Ahzâb,Sebe’,Fâtır,Yâsîn,Sâffât,Sâd,Zümer,Mü’min,Fussilet,Şûrâ,Zuhruf,Duhân,Câsiye,Ahkâf,Muhammed,Fetih,Hucurât,Kâf,Zâriyât,Tûr,Necm,Kamer,Rahmân,Vâkıa,Hadîd,Mücâdele,Haşr,Mümtehine,Saff,Cuma,Münâfikûn,Teğâbün,Talâk,Tahrîm,Mülk,Kalem,Hâkka,Meâric,Nûh,Cin,Müzzemmil,Müddessir,Kıyâme,İnsân,Mürselât,Nebe’,Nâziât,Abese,Tekvîr,İnfitâr,Mutaffifîn,İnşikâk,Bürûc,Târık,A’lâ,Gâşiye,Fecr,Beled,Şems,Leyl,Duhâ,İnşirâh,Tîn,Alak,Kadr,Beyyine,Zilzâl,Âdiyât,Kâria,Tekâsür,Asr,Hümeze,Fîl,Kureyş,Mâûn,Kevser,Kâfirûn,Nasr,Tebbet,İhlâs,Felak,Nâs".split(",");
+const KEY="hifz-yoldasi";
+let D={p:null,s:{m:"cuz",f:"gun",g:[],a:[],n:1},r:[]},tab="bugun",pick=null,split=0;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.s&&x.r)D=x}catch(e){}
+let warn="";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){warn="Bu cihazda kayıt yapılamıyor. Profil’den yedek alın."}}
+const $=i=>document.getElementById(i),app=$("app");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const range=n=>Array.from({length:n},(_,i)=>i+1);
+const opt=(list,v)=>list.map(([k,t])=>`<option value="${k}"${k==v?" selected":""}>${t}</option>`).join("");
+const sec=(h,b)=>`<section><h2>${h}</h2>${b}</section>`;
+const unit=(m,u)=>m=="sure"?SURE[u-1]+" Sûresi":u+". cüz";
+function state(m){const total={cuz:30,sure:114,donus:600}[m];let set=new Set(),has=0,pm={};
+for(const r of D.r){if(r.m!=m)continue;
+if(m=="sure"&&r.p>1){if(!pm[r.u]||pm[r.u].p!=r.p||pm[r.u].z!=r.z)pm[r.u]={p:r.p,z:r.z,s:new Set};pm[r.u].s.add(r.k);if(pm[r.u].s.size<r.p)continue;delete pm[r.u]}for(let k=0;k<(m=="donus"?r.d:1);k++){set.add(m=="donus"?r.u+"-"+(r.b+k):r.u);if(set.size==total){has++;set=new Set()}}}
+return{set,has,total,pm}}
+const BAS="1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604,605".split(",").map(Number);
+const pages=u=>Math.max(1,BAS[u]-BAS[u-1]);
+function plan(N,z){const a=range(Math.ceil(N/z)).map(i=>Math.min(z,N-(i-1)*z));return(a.length>8?[...a.slice(0,3),"…",a.at(-1)]:a).join("+")+" ("+a.length+" ders)"}
+function splitUI(pm){const N=pages(pick),last=D.r.filter(r=>r.m=="sure"&&r.u==pick).pop();let z=split||(last&&last.z)||N;if(z>N)z=N;
+const p=Math.ceil(N/z),ok=pm[pick]&&pm[pick].z==z?pm[pick].s:new Set,k=range(p).find(x=>!ok.has(x))||1,sizes=[1,2,3,4,5,6,7,8,9,10,15,20,24].filter(x=>x<N);
+return`<label>${SURE[pick-1]} Sûresi: ${N} sayfa. Nasıl vereceksiniz?<select id="p">${opt([[N,"Tek seferde ("+N+" sayfa)"],...sizes.map(x=>[x,"Derste "+x+" sayfa: "+plan(N,x)])],z)}</select></label>`+(p>1?`<label>Hangi bölüm?<select id="k">${opt(range(p).map(x=>[x,x+". bölüm, surenin "+((x-1)*z+1)+(Math.min(x*z,N)>(x-1)*z+1?"–"+Math.min(x*z,N):"")+". sayfası"+(ok.has(x)?" (verildi)":"")]),k)}</select></label>`:"")}
+function detail(){const m=D.s.m,st=state(m);
+const body=m=="sure"?SURE.map((s,i)=>{const u=i+1,q=st.pm[u];return`<div class="row"><span>${u}. ${s} <small>(${pages(u)} sayfa)</small></span><small>${st.set.has(u)?"✓ Verildi":q?q.s.size+" / "+q.p+" bölüm":"Bekliyor"}</small></div>`}).join(""):`<div class="grid">${range(30).map(u=>{const f=m=="donus"?done(st.set,u)*5:st.set.has(u)*100;return`<span style="background:linear-gradient(0deg,#8fd8d6 ${f}%,transparent ${f}%)">${u}</span>`}).join("")}</div>`;
+app.innerHTML=`<section class="paper"><h2>${m=="sure"?"Sureler":"Cüzler"}</h2>${body}</section>`}
+const done=(set,u)=>range(20).filter(k=>set.has(u+"-"+k)).length;
+function today(){const t=new Date,s=D.s;return s.f=="gun"||(s.f=="hafta"?s.g.includes(t.getDay()):s.a.includes(t.getDate()))}
+function render(){
+$("nav").innerHTML=D.p?[["bugun","Bugün"],["kayit","Kayıtlar"],["ilerle","İlerlemem"]].map(([k,t])=>`<button class="${tab==k?"on":""}" data-tab="${k}">${t}</button>`).join(""):"";
+if(!D.p||tab=="profil")profile();else if(tab=="bugun")home();else if(tab=="detay")detail();else if(tab=="kayit")log();else progress();
+if(warn)app.insertAdjacentHTML("afterbegin",`<section>${warn}</section>`)}
+function home(){
+const m=D.s.m,st=state(m),all=["cuz","sure","donus"].reduce((a,k)=>a+state(k).has,0);
+const n={cuz:30,sure:114,donus:30}[m],full=u=>m=="donus"?done(st.set,u)==20:st.set.has(u);
+if(!pick){if(m=="sure"){const r=D.r.filter(r=>r.m=="sure"&&st.pm[r.u]).pop();pick=r?+r.u:1}else pick=range(n).find(u=>!full(u))||1}
+const b=m=="donus"?(range(20).find(k=>!st.set.has(pick+"-"+k))||1):0;
+const now=new Date().toLocaleDateString("tr-TR"),gun=D.r.filter(r=>r.t==now);
+const q=m=="sure"&&st.pm[pick],v=m=="donus"?done(st.set,pick)*5:st.set.has(pick)?100:q?100*q.s.size/q.p:0;
+const durum=m=="donus"?done(st.set,pick)+" / 20 dönüş":st.set.has(pick)?"verildi":q?q.s.size+" / "+q.p+" bölüm verildi":"henüz verilmedi";
+app.innerHTML=sec("Selâmün aleyküm "+esc(D.p.ad),`<p>${today()?"Bugün tekrar gününüz. Bismillah.":"Bugün planınızda tekrar yok. İsterseniz yine de okuyabilirsiniz."}</p><p>Bugün onaylanan ders: <b>${gun.length}</b></p>${gun.length?`<ul>${gun.map(r=>`<li>${esc(unit(r.m,+r.u))}${r.p>1?`, ${+r.k}/${+r.p}. bölüm`:""}${r.m=="donus"?`, ${+r.d} dönüş`:""}</li>`).join("")}</ul>`:""}<p><b>${unit(m,pick)}</b>: ${durum}</p>${bar(v)}`)+
+sec("Dersi onayla",`<label>${m=="sure"?"Sure":"Cüz"}<select id="u">${opt(range(n).map(u=>[u,unit(m,u)]),pick)}</select></label>`+
+(m=="sure"?splitUI(st.pm):"")+
+(m=="donus"?`<label>Başlangıç dönüşü<select id="b">${opt(range(20).map(k=>[k,k+". dönüş"]),b)}</select></label><label>Kaç dönüş<input id="d" type="number" min="1" max="20" value="${Math.min(D.s.n,21-b)}"></label>`:"")+
+`<label>Nasıl tekrar ettiniz?<select id="w">${opt([["kendi","Kendim tekrar ettim"],["din","Dinlettim"]])}</select></label><label id="ql" hidden>Derecelendirme<select id="q">${opt(["Kötü","Orta","İyi","Çok iyi"].map(x=>[x,x]),"İyi")}</select></label><button class="on wide" data-act="ok">Dersi onayla</button>`)}
+function log(){
+app.innerHTML=sec("Tekrar kayıtları",D.r.length?`<ul>${D.r.slice().reverse().map(r=>`<li><b>${esc(unit(r.m,+r.u))}</b>${r.m=="donus"?`, ${+r.b}–${+r.b+ +r.d-1}. dönüş`:""}${r.p>1?`, ${+r.k}/${+r.p}. bölüm`:""}<br><small>${esc(r.t)} · ${r.w=="din"?"Dinlettim: "+esc(r.q):"Kendim tekrar ettim"}</small></li>`).join("")}</ul><button data-act="undo">Son kaydı sil</button>`:"Henüz kayıt yok. İlk dersinizi Bugün sayfasından onaylayın.")}
+function profile(){
+const p=D.p||{},s=D.s;
+const days=(key,list)=>`<div class="days">${list.map(([v,t])=>`<button class="${s[key].includes(v)?"on":""}" data-day="${key}:${v}">${t}</button>`).join("")}</div>`;
+const inp=(id,t,type,v)=>`<label>${t}<input id="${id}" type="${type}" min="0" value="${esc(v)}"></label>`;
+app.innerHTML=sec("Hafızlık bilgileriniz",inp("ad","Adınız","text",p.ad)+inp("yil","Hafızlığınız kaç sene sürdü?","number",p.yil)+inp("has","Daha önce kaç has yaptınız? (yapmadıysanız 0)","number",p.has)+inp("ara","Ne kadar süredir tekrar etmiyorsunuz?","text",p.ara)+inp("hedef","Kaç has yapmayı hedefliyorsunuz?","number",p.hedef??1))+
+sec("Tekrar planınız",`<label>Usul<select id="m">${opt([["cuz","Cüz usulü"],["sure","Sure usulü"],["donus","Dönüş usulü"]],s.m)}</select></label>`+
+(s.m=="donus"?inp("n","Her derste kaç dönüş?","number",s.n):"")+
+`<label>Sıklık<select id="f">${opt([["gun","Her gün"],["hafta","Haftanın belirli günleri"],["ay","Ayın belirli günleri"]],s.f)}</select></label>`+
+(s.f=="hafta"?days("g",[[1,"Pzt"],[2,"Sal"],[3,"Çar"],[4,"Per"],[5,"Cum"],[6,"Cmt"],[0,"Paz"]]):s.f=="ay"?days("a",range(31).map(x=>[x,x]))+`<small>${s.a.length} gün seçildi</small>`:"")+
+`<button class="on wide" data-act="prof">Kaydet</button>`)+
+(D.p?sec("Yedek",`<small>Telefon değiştirirken metni kopyalayın, yeni cihazda buraya yapıştırın.</small><textarea id="y" rows="3">${esc(JSON.stringify(D))}</textarea><button class="wide" data-act="load">Yedeği yükle</button>`):"")}
+const bar=v=>`<div class="bar"><i style="width:${v}%"></i></div>`;
+function progress(){const st=state(D.s.m),all=["cuz","sure","donus"].reduce((a,k)=>a+state(k).has,0),hedef=+D.p.hedef||1,y=100*st.set.size/st.total;
+app.innerHTML=sec("Hafızlık ilerlemem",`<p>Bu has: <b>%${Math.floor(y)}</b><br><small>${st.set.size} / ${st.total} ${D.s.m=="donus"?"sayfa":D.s.m=="sure"?"sure":"cüz"}</small></p>${bar(y)}<p>Tamamlanan has: <b>${all}</b> / ${hedef}</p>${bar(Math.min(100,100*all/hedef))}<button data-tab="detay">Ayrıntıları incele</button>`)}
+function readForm(){const v=i=>$(i)&&$(i).value;
+D.draft={ad:v("ad"),yil:v("yil"),has:v("has"),ara:v("ara"),hedef:v("hedef")};
+D.s.m=v("m");D.s.f=v("f");if($("n"))D.s.n=Math.min(20,Math.max(1,+v("n")||1))}
+function redraw(){readForm();const real=D.p;D.p=D.draft;const first=!real;profile();D.p=real;if(first)$("y")?.closest("section").remove()}
+document.addEventListener("change",e=>{const i=e.target.id;
+if(i=="m"||i=="f")redraw();if(i=="u"){pick=+e.target.value;split=0;home()}if(i=="p"){split=+e.target.value;home()}if(i=="w")$("ql").hidden=e.target.value!="din"});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+if(d.tab){tab=d.tab;pick=null;split=0;render();scrollTo(0,0)}
+if(d.day){const[k,v]=d.day.split(":"),a=D.s[k],i=a.indexOf(+v);i<0?a.push(+v):a.splice(i,1);redraw()}
+if(d.act=="prof"){readForm();D.p=D.draft;delete D.draft;tab="bugun";pick=null;save();render();scrollTo(0,0)}
+if(d.act=="ok"){const m=D.s.m,b=$("b")?+$("b").value:0;
+D.r.push({m,u:+$("u").value,b,d:$("d")?Math.min(21-b,Math.max(1,+$("d").value||1)):1,p:$("k")?$("k").length:1,z:$("p")?+$("p").value:0,k:$("k")?+$("k").value:1,w:$("w").value,q:$("w").value=="din"?$("q").value:"",t:new Date().toLocaleDateString("tr-TR")});
+pick=null;split=0;save();render();app.insertAdjacentHTML("afterbegin","<section><b>Ders kaydedildi. Allah kabul etsin.</b></section>");scrollTo(0,0)}
+if(d.act=="undo"){if(t.textContent=="Silmek için tekrar dokunun"){D.r.pop();save();render()}else t.textContent="Silmek için tekrar dokunun"}
+if(d.act=="load"){try{const x=JSON.parse($("y").value);if(!x.p||!x.s||!Array.isArray(x.r)||!Array.isArray(x.s.g)||!Array.isArray(x.s.a))throw 0;D=x;tab="bugun";pick=null;save();render()}catch(err){t.textContent="Yedek metni okunamadı, tamamını yapıştırın"}}});
+render();
+</script>
+</body>
+</html>
